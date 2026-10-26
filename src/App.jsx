@@ -1,22 +1,23 @@
-
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Activity, ArrowUpRight, Bell, Binary, CheckCircle2, ChevronRight,
   Command, Crosshair, Database, FileCheck2, FileSearch, Fingerprint,
-  GitBranch, Globe2, Layers3, LockKeyhole, Moon, Radar, ScanLine,
-  ShieldAlert, ShieldCheck, Signal, Sun, Terminal, Workflow, Zap,
+  GitBranch, Globe2, Layers3, LockKeyhole, Menu, Moon, Radar, ScanLine,
+  ShieldAlert, ShieldCheck, Signal, Sun, Terminal, Upload, Workflow, X, Zap,
 } from 'lucide-react'
 
 import IntelligenceCore from './components/IntelligenceCore'
 import BootSequence from './components/BootSequence'
 import TelemetryConsole from './components/TelemetryConsole'
 import EvidenceVault from './components/EvidenceVault'
+import UploadWorkspace from './components/UploadWorkspace'
 
 const RED = '#ff3030'
 
 const navItems = [
   { label: 'Command Center', icon: Radar, code: 'SYS.01' },
+  { label: 'Document Intake', icon: Upload, code: 'INT.00' },
   { label: 'Evidence Vault', icon: FileSearch, code: 'DAT.02' },
   { label: 'Entity Network', icon: GitBranch, code: 'NET.03' },
   { label: 'Risk Intelligence', icon: ShieldAlert, code: 'RSK.04' },
@@ -25,6 +26,7 @@ const navItems = [
 
 const descriptions = {
   'Command Center': 'CENTRAL INTELLIGENCE THEATRE',
+  'Document Intake': 'DOCUMENT INTAKE & CLASSIFICATION',
   'Evidence Vault': 'DOCUMENT PROVENANCE & VALIDATION',
   'Entity Network': 'RELATIONSHIP MAPPING ENGINE',
   'Risk Intelligence': 'ANOMALY DETECTION SYSTEM',
@@ -186,55 +188,50 @@ function HeroCore({ theme }) {
       </div>
 
       <div className={`hero-hologram-container absolute inset-x-0 bottom-[25px] top-[95px] sm:bottom-[20px] sm:top-[88px] ${theme === 'dark' ? 'bg-black' : 'bg-white'}`}>
-  <IntelligenceCore height="100%" theme={theme} />
-</div>
+        <IntelligenceCore height="100%" theme={theme} />
+      </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20" style={{ background: 'linear-gradient(to top,var(--panel),transparent)' }} />
 
-      
       <div className="absolute inset-x-0 bottom-0 z-30 grid grid-cols-2 items-end gap-4 border-t border-red-500/15 bg-black/90 px-4 py-4 sm:px-7 sm:py-5">
-        
-<div
-  className="absolute inset-x-0 bottom-0 z-30 grid grid-cols-2 items-end gap-4 border-t border-red-500/15 px-4 py-4 sm:px-7 sm:py-5"
-  style={{
-    background: theme === 'dark' ? '#000000' : '#ffffff',
-    color: theme === 'dark' ? '#ff3030' : '#B4233B',
-  }}
->
-  <div className="min-w-0">
-    <p
-      className="font-mono-data text-[8px] leading-4 tracking-[0.12em] sm:text-[9px]"
-      style={{ color: 'inherit' }}
-    >
-      CONNECTED NODES
-    </p>
-    <p
-      className="mt-1 font-tech text-xl leading-none sm:text-2xl"
-      style={{ color: 'inherit' }}
-    >
-      008
-    </p>
-  </div>
+        <div
+          className="absolute inset-x-0 bottom-0 z-30 grid grid-cols-2 items-end gap-4 border-t border-red-500/15 px-4 py-4 sm:px-7 sm:py-5"
+          style={{
+            background: theme === 'dark' ? '#000000' : '#ffffff',
+            color: theme === 'dark' ? '#ff3030' : '#B4233B',
+          }}
+        >
+          <div className="min-w-0">
+            <p
+              className="font-mono-data text-[8px] leading-4 tracking-[0.12em] sm:text-[9px]"
+              style={{ color: 'inherit' }}
+            >
+              CONNECTED NODES
+            </p>
+            <p
+              className="mt-1 font-tech text-xl leading-none sm:text-2xl"
+              style={{ color: 'inherit' }}
+            >
+              008
+            </p>
+          </div>
 
-  <div className="min-w-0 text-right">
-    <p
-      className="font-mono-data text-[8px] leading-4 tracking-[0.12em] sm:text-[9px]"
-      style={{ color: 'inherit' }}
-    >
-      ILLUSTRATIVE SCORE
-    </p>
-    <p
-      className="mt-1 font-tech text-xl leading-none sm:text-2xl"
-      style={{ color: 'inherit' }}
-    >
-      96.8%
-    </p>
-  </div>
-</div>
-
-        
+          <div className="min-w-0 text-right">
+            <p
+              className="font-mono-data text-[8px] leading-4 tracking-[0.12em] sm:text-[9px]"
+              style={{ color: 'inherit' }}
+            >
+              ILLUSTRATIVE SCORE
+            </p>
+            <p
+              className="mt-1 font-tech text-xl leading-none sm:text-2xl"
+              style={{ color: 'inherit' }}
+            >
+              96.8%
+            </p>
+          </div>
+        </div>
       </div>
-
     </section>
   )
 }
@@ -319,8 +316,12 @@ function IntelligenceFeed({ onViewAll }) {
   )
 }
 
-function Workspace({ activeTab, onViewAll, theme }) {
+function Workspace({ activeTab, onViewAll, onNavigate, theme }) {
   if (activeTab === 'Evidence Vault') return <EvidenceVault />
+
+  if (activeTab === 'Document Intake') {
+    return <UploadWorkspace onViewCore={() => onNavigate('Command Center')} />
+  }
 
   if (activeTab === 'Command Center') {
     return (
@@ -413,6 +414,7 @@ export default function App() {
   const [clock, setClock] = useState('--:--:--')
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchValue, setSearchValue] = useState('')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [bootComplete, setBootComplete] = useState(false)
   const [showAllEvents, setShowAllEvents] = useState(false)
   const [theme, setTheme] = useState('dark')
@@ -456,6 +458,7 @@ export default function App() {
     setSearchOpen(false)
     setSearchValue('')
     setShowAllEvents(false)
+    setMobileMenuOpen(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -607,8 +610,6 @@ export default function App() {
 
       `}</style>
 
-      
-
       {!bootComplete && <BootSequence onComplete={completeBoot} />}
 
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
@@ -634,16 +635,23 @@ export default function App() {
               </div>
             </button>
 
-            <nav className="hidden items-center gap-1 xl:flex">
+            <nav className="hidden items-center gap-0.5 xl:flex">
               {navItems.map(({ label, icon: Icon }) => (
-                <button key={label} onClick={() => navigate(label)} className={`relative flex items-center gap-2 px-3 py-3 text-[10px] transition ${activeTab === label ? 'bg-red-500/5' : 'opacity-65 hover:opacity-100'}`}>
+                <button key={label} onClick={() => navigate(label)} className={`relative flex items-center gap-2 px-2.5 py-3 text-[10px] transition ${activeTab === label ? 'bg-red-500/5' : 'opacity-65 hover:opacity-100'}`}>
                   <Icon size={13} />
                   {label}
                   {activeTab === label && <motion.span layoutId="nav-line" className="absolute inset-x-2 bottom-0 h-[2px] bg-red-500" />}
                 </button>
               ))}
             </nav>
-
+            <button
+              onClick={() => setMobileMenuOpen((current) => !current)}
+              className="flex h-9 w-9 shrink-0 items-center justify-center border border-red-500/25 transition hover:bg-red-500/10 xl:hidden"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
             <div className="flex shrink-0 items-center gap-2">
               <button
                 onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
@@ -671,7 +679,56 @@ export default function App() {
               </button>
             </div>
           </div>
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.22, ease: 'easeInOut' }}
+                className="overflow-hidden border-t border-red-500/15 xl:hidden"
+              >
+                <div className="space-y-1 px-4 py-3 sm:px-6">
+                  <div className="mb-3 flex items-center justify-between font-mono-data text-[9px] tracking-[0.2em] opacity-70">
+                    <span>WORKSPACE NAVIGATION</span>
+                    <span>SYS / 00—05</span>
+                  </div>
 
+                  {navItems.map(({ label, icon: Icon, code }) => (
+                    <button
+                      key={label}
+                      onClick={() => navigate(label)}
+                      className={`flex min-h-12 w-full items-center gap-3 border px-3 text-left transition ${
+                        activeTab === label
+                          ? 'border-red-500/35 bg-red-500/10'
+                          : 'border-transparent hover:border-red-500/20 hover:bg-red-500/5'
+                      }`}
+                    >
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-red-500/20 bg-red-500/5">
+                        <Icon size={15} />
+                      </div>
+
+                      <span className="min-w-0 flex-1 text-xs">
+                        {label}
+                      </span>
+
+                      <span className="font-mono-data text-[9px] opacity-60">
+                        {code}
+                      </span>
+
+                      {activeTab === label && (
+                        <span className="h-1.5 w-1.5 shrink-0 bg-red-500" />
+                      )}
+                    </button>
+                  ))}
+
+                  <div className="border-t border-red-500/10 pt-3 font-mono-data text-[8px] tracking-wider opacity-60">
+                    TRUSTLINE / EVIDENCE INTELLIGENCE
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
           <div className="energy-line opacity-70" />
           <div className="flex items-center justify-between gap-3 overflow-hidden border-t border-red-500/10 px-4 py-2 sm:px-6 xl:px-9">
             <div className="flex min-w-0 items-center gap-2 overflow-hidden font-mono-data text-[8px] tracking-[0.14em] sm:text-[9px]">
@@ -714,10 +771,11 @@ export default function App() {
           </div>
 
           <Workspace
-  activeTab={activeTab}
-  onViewAll={() => setShowAllEvents(true)}
-  theme={theme}
-/>
+            activeTab={activeTab}
+            onViewAll={() => setShowAllEvents(true)}
+            onNavigate={navigate}
+            theme={theme}
+          />
 
           <footer className="flex flex-col gap-2 border-t border-red-500/10 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2 font-mono-data text-[8px] tracking-[0.13em] sm:text-[9px]">
